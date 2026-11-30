@@ -13,10 +13,10 @@
       <div class="filter-container">
         <select id="tag-filter" v-model="selectedTag" class="styled-select">
           <option value="No Filter">❌ No Filter</option>
-          <option 
-            v-for="tag in tagsData" 
-            :key="tag.id" 
-            :value="tag.name"
+          <option
+            v-for="tag in tagsData"
+            :key="tag.id"
+            :value="tag.slug"
           >
             {{ tag.emoji }} {{ tag.name }}
           </option>
@@ -40,15 +40,15 @@
         @open-side-view="openSideView"
       /> -->
     </div>
-    
+
     <!-- SideView and dark overlay -->
     <transition name="fade">
       <div v-if="showSideView" class="overlay" @click="closeSideView"></div>
     </transition>
 
     <transition name="slide">
-      <SideView 
-        v-if="showSideView" 
+      <SideView
+        v-if="showSideView"
         :item="selectedItem"
         @close="closeSideView" />
     </transition>
@@ -85,20 +85,24 @@ const imageModules = import.meta.glob('../assets/new_images/**/*', {
 });
 
 
-const allEmojis = computed(() => tagsData.value.map(tag => tag.emoji));
-
 const filteredItems = computed(() => {
   let items = menu.value;
 
   if (selectedTag.value !== 'No Filter') {
+    const selected = tagsData.value.find(
+      tag => tag.slug === selectedTag.value
+    );
+
     items = items.filter(item =>
-      item.Tags?.some(tag => tag.includes(selectedTag.value))
+      selected && item.Tags?.includes(`${selected.emoji} ${selected.name}`)
     );
   }
 
   if (searchQuery.value.trim()) {
     items = items.filter(item =>
-      item.DisplayName?.toLowerCase().includes(searchQuery.value.toLowerCase().trim())
+      item.DisplayName?.toLowerCase().includes(
+        searchQuery.value.toLowerCase().trim()
+      )
     );
   }
 
@@ -128,8 +132,13 @@ const isFavorite = (itemId) => {
 };
 
 const updateFilter = (tag) => {
-  const emojiRegex = new RegExp(`[${allEmojis.value.join('')}]`, 'g');
-  selectedTag.value = tag.replace(emojiRegex, '').trim();
+  const matchedTag = tagsData.value.find(
+    t => `${t.emoji} ${t.name}` === tag
+  );
+
+  if (matchedTag) {
+    selectedTag.value = matchedTag.slug;
+  }
 };
 
 const openSideView = (item) => {
@@ -140,10 +149,6 @@ const openSideView = (item) => {
 const closeSideView = () => {
   showSideView.value = false;
   selectedItem.value = null;
-};
-
-const capitalizeFirstLetter = (string) => {
-  return string.charAt(0).toUpperCase() + string.slice(1);
 };
 
 onMounted(() => {
@@ -182,17 +187,18 @@ onMounted(() => {
     loadFavoriteIds(userId);
   }
 
-  const hash = window.location.hash.replace('#', '');
+  const hash = window.location.hash.replace('#', '').toLowerCase();
 
-  if (hash) {
-    selectedTag.value = capitalizeFirstLetter(hash);
+  if (tagsData.value.some(tag => tag.slug === hash)) {
+    selectedTag.value = hash;
   }
 });
 
 
 watch(selectedTag, (newTag) => {
-  const hash = newTag === 'No Filter' ? '' : `#${newTag.toLowerCase()}`;
-  window.location.hash = hash;
+  window.location.hash = newTag === 'No Filter'
+    ? ''
+    : `#${newTag}`;
 });
 
 </script>
@@ -262,7 +268,7 @@ watch(selectedTag, (newTag) => {
   font-family: Arial, sans-serif;
   background-color: white;
   border: none;
-  width: 170px;
+  width: 173px;
   border-radius: 8px;
   outline: none;
   cursor: pointer;
