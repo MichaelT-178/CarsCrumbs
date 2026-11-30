@@ -40,7 +40,7 @@
             ],
             "Route": "/item/banana-bread",
             "Tags": [
-                "🥧 Baked Good"
+                "🥧 Baked Goods"
             ],
             "Alternative": "",
             "Instagram": true,
@@ -67,7 +67,7 @@
             ],
             "Route": "/item/blueberry-zucchini",
             "Tags": [
-                "🥧 Baked Good"
+                "🥧 Baked Goods"
             ],
             "Alternative": "Blueberry Zucchini bread, blueberries",
             "Instagram": true,
@@ -120,7 +120,7 @@
             ],
             "Route": "/item/cinnamon-rolls",
             "Tags": [
-                "🥧 Baked Good"
+                "🥧 Baked Goods"
             ],
             "Alternative": "",
             "Instagram": true,
@@ -289,7 +289,7 @@
             ],
             "Route": "/item/apple-pie",
             "Tags": [
-                "🥧 Baked Good"
+                "🥧 Baked Goods"
             ],
             "Alternative": "",
             "Instagram": false,
