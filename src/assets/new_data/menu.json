@@ -3,37 +3,44 @@
         {
             "id": 1,
             "emoji": "🥧",
-            "name": "Baked Goods"
+            "name": "Baked Goods",
+            "slug": "baked-goods"
         },
         {
             "id": 2,
             "emoji": "🍪",
-            "name": "Cookie"
+            "name": "Cookie",
+            "slug": "cookie"
         },
         {
             "id": 3,
             "emoji": "🥖",
-            "name": "Bread"
+            "name": "Bread",
+            "slug": "bread"
         },
         {
             "id": 4,
             "emoji": "🍩",
-            "name": "Donut"
+            "name": "Donut",
+            "slug": "donut"
         },
         {
             "id": 5,
             "emoji": "🥯",
-            "name": "Bagel"
+            "name": "Bagel",
+            "slug": "bagel"
         },
         {
             "id": 6,
             "emoji": "🎂",
-            "name": "Cake"
+            "name": "Cake",
+            "slug": "cake"
         },
         {
             "id": 7,
             "emoji": "🍭",
-            "name": "Sweets"
+            "name": "Sweets",
+            "slug": "sweets"
         }
     ],
     "MenuItems": [
