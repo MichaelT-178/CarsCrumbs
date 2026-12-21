@@ -113,10 +113,16 @@ const mainRoutes = [
 ]
 
 const appRoutes = [
-	  {
-        path: '/',
-        component: AppMain
-    },
+	{
+		path: '/:pathMatch(.*)*',
+		redirect: '/'
+	},
+	{
+		// With a slug (e.g. /daisy-disk), that app opens in a modal over the list
+		path: '/:slug?',
+		name: 'Apps',
+		component: AppMain
+	},
 ]
 
 const router = createRouter({
