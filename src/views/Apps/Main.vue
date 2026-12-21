@@ -69,7 +69,7 @@ const apps = [
   {
     id: 1,
     name: "DaisyDisk",
-    slug: "daisy-disk",
+    slug: "daisydisk",
     description: "Easily see what's taking up storage on your Mac and free up space by removing unwanted files.",
     link: "https://apps.apple.com/us/app/daisydisk/id411643860?mt=12",
     image: "DaisyDisk.webp"
