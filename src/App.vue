@@ -121,9 +121,18 @@ html, body {
 }
 
 /* apps.carscrumbs.com / apps.localhost */
-html.apps-site,
+html.apps-site {
+  min-height: 100%;
+  background-color: #081120;
+  background-image:
+    radial-gradient(ellipse 75% 680px at 100% 0, #17467a, transparent),
+    radial-gradient(ellipse 60% 520px at 0 0, #14294f, transparent),
+    radial-gradient(ellipse 80% 480px at 50% 100%, #12305a, transparent);
+  background-repeat: no-repeat;
+}
+
 html.apps-site body {
-  background-color: blue;
+  background-color: transparent;
 }
 
 .alternative-purple-header {
