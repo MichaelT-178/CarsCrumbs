@@ -33,8 +33,18 @@ import SignIn from "../views/SignIn.vue";
 // CreateAccount
 import CreateAccount from '../views/CreateAccount.vue';
 
+// apps.carscrumbs.com
+import AppMain from '../views/Apps/Main.vue';
 
-const routes = [
+const hostname = window.location.hostname;
+
+export const isAlternate = [
+    'apps.carscrumbs.com',
+    'apps.localhost'
+].includes(hostname);
+
+
+const mainRoutes = [
 	{
 		path: '/',
 		component: Home
@@ -102,9 +112,16 @@ const routes = [
 	},
 ]
 
+const appRoutes = [
+	  {
+        path: '/',
+        component: AppMain
+    },
+]
+
 const router = createRouter({
 	history: createWebHistory('/'),
-	routes
+	routes: isAlternate ? appRoutes : mainRoutes
 });
 
 export default router;
