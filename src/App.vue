@@ -1,13 +1,15 @@
 <template>
   <div id="app">
-    <div v-if="!authStore.isSpecialNavBar">
-    <component :is="isMobile ? MobileNavBar : NavBar" key="nav" />
-    </div>
-    <div v-else>
-      <span class="alternative-purple-header">
-        <img :src="PurpleLogo" alt="alternative crumbs logo" class="alternative-crumbs-logo"/>
-      </span>
-    </div>
+    <template v-if="!isAlternate">
+      <div v-if="!authStore.isSpecialNavBar">
+        <component :is="isMobile ? MobileNavBar : NavBar" key="nav" />
+      </div>
+      <div v-else>
+        <span class="alternative-purple-header">
+          <img :src="PurpleLogo" alt="alternative crumbs logo" class="alternative-crumbs-logo"/>
+        </span>
+      </div>
+    </template>
     <main :class="mainClass">
       <router-view />
     </main>
@@ -22,6 +24,7 @@ import { useHead, useSeoMeta } from '@unhead/vue';
 import NavBar from "./components/NavBar.vue";
 import MobileNavBar from "./components/MobileNavBar.vue";
 import { useAuthStore } from './stores/auth';
+import { isAlternate } from './router';
 import PurpleLogo from './assets/logos/purple-logo.png';
 
 const isMobile = ref(window.innerWidth <= 800);
@@ -61,6 +64,9 @@ useSeoMeta({
 });
 
 useHead({
+  htmlAttrs: {
+    class: isAlternate ? 'apps-site' : ''
+  },
   link: [
     {
       rel: 'icon',
@@ -94,6 +100,8 @@ onUnmounted(() => {
 });
 
 const mainClass = computed(() => {
+  // No nav bar on the apps subdomain, so no top padding needed
+  if (isAlternate) return '';
   return isMobile.value ? 'mobile-content' : 'desktop-content';
 });
 
@@ -110,6 +118,12 @@ const mainClass = computed(() => {
 html, body {
   background-color: #F2F2F2;
   /* background-color: #00b3ad; */
+}
+
+/* apps.carscrumbs.com / apps.localhost */
+html.apps-site,
+html.apps-site body {
+  background-color: blue;
 }
 
 .alternative-purple-header {
